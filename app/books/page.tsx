@@ -1,20 +1,12 @@
 import BookCard from "@/modules/books/components/BookCard";
-import { prisma } from "@/prisma/prisma";
+import { getBooks } from "@/modules/books/services/books.service";
 
 export default async function Books() {
-  const books = await prisma.book.findMany();
-  console.log(books);
+  const books = await getBooks();
 
   return (
     <main>
       <div className="mb-lg">Бібліотека наявних книг:</div>
-
-      <div>
-        Sort by:
-        <select>
-          <option value=""></option>
-        </select>
-      </div>
 
       <div className="flex gap-md justify-center-safe flex-wrap">
         {books.map((book) => (

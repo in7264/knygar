@@ -14,19 +14,20 @@ datasource db {
 
 model User {
   id Int @id @default(autoincrement())
+  publicId String @unique @default(uuid(7))
   userName String 
   userSurName String 
   password String
   email String @unique
   creatingProfile DateTime @default(now())
-
-  possibleBooks possibleBook[]
 }
 
 model Book {
   id Int @id @default(autoincrement())
+  publicId String @unique @default(uuid(7))
   bookName String 
-  bookPicLink String?
+  coverLink String
+  fileLink String
   authorName String 
   genres String[]
   describe String
@@ -39,15 +40,15 @@ model Book {
 
 model possibleBook {
   id Int @id @default(autoincrement())
+  publicId String @unique @default(uuid(7))
   bookName String 
+  coverLink String
+  fileLink String
   authorName String 
   genres String[]
   describe String
   countOfPages Int
   creatingBook DateTime @default(now())
-
   userId Int
-  user User @relation(fields: [userId], references: [id])
-
 
 }

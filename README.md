@@ -34,3 +34,78 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Available Commands
+
+### Development
+
+```bash
+npm install
+npm run dev
+```
+
+Starts the development server.
+
+### Production
+
+```bash
+npm run build
+npm run start
+```
+
+Builds and runs the application in production mode.
+
+### Lint
+
+```bash
+npm run lint
+```
+
+Runs ESLint.
+
+---
+
+## Prisma
+
+Generate Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+Push schema changes to the database:
+
+```bash
+npx prisma db push
+```
+
+Create a new migration:
+
+```bash
+npx prisma migrate dev --name migration_name
+```
+
+Apply migrations in production:
+
+```bash
+npx prisma migrate deploy
+```
+
+Open Prisma Studio:
+
+```bash
+npx prisma studio
+```
+
+Format Prisma schema:
+
+```bash
+npx prisma format
+```
+
+Validate Prisma schema:
+
+```bash
+npx prisma validate
+```
